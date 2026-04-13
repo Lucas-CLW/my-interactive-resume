@@ -3,175 +3,261 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>王基霖 Chi Lin Wang - 互動式履歷</title>
+    <title>王基霖 Chi Lin Wang | 互動式履歷</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --accent-color: #3498db;
-            --text-color: #333;
-            --bg-color: #f4f7f6;
+            --primary: #1a3a5f;
+            --secondary: #3498db;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text: #2c3e50;
         }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
         body {
-            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background-color: var(--bg-color);
-            margin: 0;
-            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
         }
-        .container {
-            max-width: 900px;
-            margin: 30px auto;
-            background: #fff;
-            padding: 40px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            border-radius: 8px;
+
+        /* 導覽列 */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(26, 58, 95, 0.95);
+            padding: 1rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
         }
-        header {
-            border-bottom: 2px solid var(--accent-color);
-            padding-bottom: 20px;
+        nav a { color: white; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: var(--secondary); }
+
+        /* 英雄區塊 */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; letter-spacing: 2px; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; }
+
+        .container { max-width: 1000px; margin: -50px auto 50px; padding: 0 20px; }
+
+        /* 資訊卡片共通樣式 */
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
             margin-bottom: 30px;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
         }
-        h1 { margin: 0; color: var(--primary-color); font-size: 2.5em; }
-        .subtitle { color: var(--accent-color); font-weight: bold; font-size: 1.2em; margin-top: 5px; }
-        .contact-info { margin-top: 15px; font-size: 0.9em; display: flex; flex-wrap: wrap; gap: 15px; }
-        
-        section { margin-bottom: 35px; }
-        h2 { border-left: 5px solid var(--accent-color); padding-left: 15px; color: var(--primary-color); margin-bottom: 20px; }
-        
-        .summary { background: #eef7fd; padding: 20px; border-radius: 5px; font-style: italic; }
-        
-        .job-item { margin-bottom: 25px; }
-        .job-header { display: flex; justify-content: space-between; font-weight: bold; color: #444; }
-        .job-title { color: var(--accent-color); margin-bottom: 8px; }
-        .job-desc { margin: 0; padding-left: 20px; }
-        .job-desc li { margin-bottom: 5px; }
+        .card:hover { transform: translateY(-5px); }
+        h2 { color: var(--primary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        h2 i { color: var(--secondary); }
 
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
-        .skill-cat { font-weight: bold; color: var(--primary-color); margin-bottom: 5px; display: block; }
-        
-        .badge { background: #34495e; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.85em; display: inline-block; margin: 2px; }
+        /* 工作經歷時間軸 */
+        .timeline { position: relative; border-left: 2px solid #e2e8f0; padding-left: 20px; margin-left: 10px; }
+        .job-entry { margin-bottom: 40px; position: relative; }
+        .job-entry::before {
+            content: '';
+            position: absolute; left: -27px; top: 5px;
+            width: 12px; height: 12px;
+            background: var(--secondary);
+            border: 3px solid white; border-radius: 50%;
+        }
+        .job-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
+        .company { font-weight: bold; color: var(--primary); font-size: 1.2rem; }
+        .duration { font-size: 0.85rem; color: #718096; background: #edf2f7; padding: 2px 10px; border-radius: 20px; }
+        .role { color: var(--secondary); font-weight: 600; margin-bottom: 10px; }
+        .achievements { list-style: none; }
+        .achievements li { margin-bottom: 8px; position: relative; padding-left: 20px; }
+        .achievements li::before { content: '▹'; position: absolute; left: 0; color: var(--secondary); }
 
-        @media (max-width: 600px) {
-            .container { padding: 20px; margin: 10px; }
+        /* 技能標籤 */
+        .skill-group { margin-bottom: 20px; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .tag {
+            background: #e1effe; color: #1e429f;
+            padding: 5px 15px; border-radius: 8px;
+            font-size: 0.9rem; font-weight: 500;
+            transition: 0.3s; cursor: default;
+        }
+        .tag:hover { background: var(--secondary); color: white; }
+
+        /* 聯絡資訊 */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .contact-item { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; }
+
+        /* 動畫 */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
             .job-header { flex-direction: column; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <header>
-        <h1>王基霖 <small style="font-size: 0.5em; color: #777;">Chi Lin Wang</small></h1>
-        <div class="subtitle">人力資源主管 / 流程規劃 / HRIS 專家</div>
-        <div class="contact-info">
-            <span>📍 台北市士林區</span>
-            <span>📞 0937-434-750</span>
-            <span>✉️ wang73625@gmail.com</span>
-        </div>
+    <nav>
+        <a href="#about">關於</a>
+        <a href="#experience">經歷</a>
+        <a href="#skills">專長</a>
+        <a href="#certs">證照</a>
+    </nav>
+
+    <header class="hero">
+        <h1>王基霖 <span style="font-weight: 300;">Chi Lin Wang</span></h1>
+        <p>“沒有解決不了的問題，按部就班逐步拆解，事情總會往好的方向發展。”</p>
     </header>
 
-    <section>
-        <h2>核心引言</h2>
-        <p class="summary">“沒有解決不了的問題，按部就班逐步拆解，事情總會往好的方向發展。”</p>
-    </section>
-
-    <section>
-        <h2>專業總覽</h2>
-        <p>具備超過 13 年人力資源完整實務經驗，熟悉 100 人至上千人規模企業之人才策略。擅長從 0 到 1 制度建置、組織發展及跨部門協作。曾成功推動組織擴編 11%，並將招募週期由 180 天縮短至 120 天內，具備豐富的 HRIS 導入與 IPO 籌備經驗。</p>
-    </section>
-
-    <section>
-        <h2>工作經歷</h2>
+    <main class="container">
         
-        <div class="job-item">
-            <div class="job-header">
-                <span>沛爾生技醫藥股份有限公司</span>
-                <span>2025/05 – 2026/03</span>
+        <section class="card reveal" id="about">
+            <h2><i class="fas fa-address-card"></i> 專業概覽</h2>
+            <p style="margin-bottom: 20px;">具備超過 13 年人力資源實務經驗，擅長從企業策略出發設計 HR 架構。成功推動組織擴編 11%，將招募週期縮短至 120 天內，並具備豐富的 HRIS 導入與 IPO 籌備實戰經驗。</p>
+            <div class="contact-grid">
+                <div class="contact-item"><i class="fas fa-phone"></i> 0937-434-750</div>
+                <div class="contact-item"><i class="fas fa-envelope"></i> wang73625@gmail.com</div>
+                <div class="contact-item"><i class="fas fa-location-dot"></i> 台北市士林區</div>
+                <div class="contact-item"><i class="fas fa-graduation-cap"></i> 中山大學碩士</div>
             </div>
-            <div class="job-title">人資專案經理</div>
-            <ul class="job-desc">
-                <li>主導 IPO 人資端規劃與執行，產出認股權辦法與試算規則。</li>
-                <li>優化招募制度，將招募週期縮短至 120 天內，報到率維持 65% 以上。</li>
-                <li>負責人才梯隊盤點及 HRIS 系統導入規劃。</li>
+        </section>
+
+        <section class="card reveal" id="experience">
+            <h2><i class="fas fa-briefcase"></i> 工作經歷</h2>
+            <div class="timeline">
+                
+                <div class="job-entry">
+                    <div class="job-header">
+                        <span class="company">沛爾生技醫藥股份有限公司</span>
+                        <span class="duration">2025/05 – 2026/03</span>
+                    </div>
+                    <div class="role">人資專案經理</div>
+                    <ul class="achievements">
+                        <li>主導 IPO 人資端規劃與執行，產出認股權辦法與公平分配試算規則。</li>
+                        <li>優化招募制度，縮短招募週期至 120 天內，報到率維持 65% 以上。</li>
+                        <li>負責人才梯隊盤點及 HRIS 系統導入規劃。</li>
+                    </ul>
+                </div>
+
+                <div class="job-entry">
+                    <div class="job-header">
+                        <span class="company">益富實業股份有限公司</span>
+                        <span class="duration">2023/10 – 2024/10</span>
+                    </div>
+                    <div class="role">人資副理</div>
+                    <ul class="achievements">
+                        <li>半年內建立高效招募漏斗，面談 250+ 人選，成功延攬 45 位關鍵人才。</li>
+                        <li>規劃執行「北高異地培育計畫」，有效解決北部製程人才缺口。</li>
+                        <li>擔任專案負責人，主導資通 HCP HRM 系統導入。</li>
+                    </ul>
+                </div>
+
+                <div class="job-entry">
+                    <div class="job-header">
+                        <span class="company">霖琦小食堂 (創業經歷)</span>
+                        <span class="duration">2022/02 – 2023/08</span>
+                    </div>
+                    <div class="role">負責人</div>
+                    <ul class="achievements">
+                        <li>從 0 到 1 建立店鋪生產、服務及行政管理 SOP。</li>
+                        <li>獨立操作損益分析、營銷策略規劃及團隊招募培訓。</li>
+                    </ul>
+                </div>
+
+                <div class="job-entry">
+                    <div class="job-header">
+                        <span class="company">永豐餘集團 (華紙、工紙)</span>
+                        <span class="duration">2014/06 – 2022/02</span>
+                    </div>
+                    <div class="role">人資主任 / 專員</div>
+                    <ul class="achievements">
+                        <li>管理 1400 人規模之出勤、薪資與考績作業。</li>
+                        <li>推動電子簽核流程，提升行政作業效率達 30%。</li>
+                        <li>主辦集團運動會、家庭日及大型員工旅遊規劃。</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="card reveal" id="skills">
+            <h2><i class="fas fa-gears"></i> 專業技能與工具</h2>
+            
+            <div class="skill-group">
+                <span style="font-weight: bold;">HR 核心領域</span>
+                <div class="skill-tags">
+                    <span class="tag">招募獵才策略</span>
+                    <span class="tag">薪酬績效規劃</span>
+                    <span class="tag">IPO 制度籌備</span>
+                    <span class="tag">SOP 流程優化</span>
+                    <span class="tag">勞資會議協商</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <span style="font-weight: bold;">HRIS 與 數位工具</span>
+                <div class="skill-tags">
+                    <span class="tag">HCP (資通)</span>
+                    <span class="tag">BenQ (明碁逐鹿)</span>
+                    <span class="tag">104 HRM</span>
+                    <span class="tag">旭聯績效系統</span>
+                    <span class="tag">Excel 數據分析</span>
+                    <span class="tag">AI 工具應用</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card reveal" id="certs">
+            <h2><i class="fas fa-certificate"></i> 學歷與專業認證</h2>
+            <ul class="achievements">
+                <li><strong>國立中山大學</strong> - 中國與亞太區域研究所碩士 [cite: 4, 195]</li>
+                <li><strong>ESG 永續證照：</strong> 溫室氣體盤查 (ISO 14064-1)、碳足跡盤查 (ISO 14067)、CEO 碳資產分析師 </li>
+                <li><strong>專業資格：</strong> ATS 人力資源管理師 Level 4、TOEIC 625 分 [cite: 186, 187]</li>
             </ul>
-        </div>
+        </section>
 
-        <div class="job-item">
-            <div class="job-header">
-                <span>益富實業股份有限公司</span>
-                <span>2023/10 – 2024/10</span>
-            </div>
-            <div class="job-title">人資副理</div>
-            <ul class="job-desc">
-                <li>半年內建立高效招募漏斗，面談 250+ 人選，成功延攬 45 位關鍵人才。</li>
-                <li>主導「北高異地培育計畫」，解決製程人才缺口。</li>
-                <li>負責資通 HCP HRM 系統導入與流程優化。</li>
-            </ul>
-        </div>
+    </main>
 
-        <div class="job-item">
-            <div class="job-header">
-                <span>霖琦小食堂</span>
-                <span>2022/02 – 2023/08</span>
-            </div>
-            <div class="job-title">負責人 (創業經驗)</div>
-            <ul class="job-desc">
-                <li>從 0 到 1 建立店鋪生產、服務及行政管理 SOP。</li>
-                <li>獨立負擔損益表分析、營銷策略規劃及人員招募培訓。</li>
-            </ul>
-        </div>
+    <footer style="text-align: center; padding: 40px; color: #718096; font-size: 0.9rem;">
+        © 2026 王基霖 Chi Lin Wang. 使用 HTML/CSS/JS 打造。
+    </footer>
 
-        <div class="job-item">
-            <div class="job-header">
-                <span>永豐餘集團 (華紙、工紙)</span>
-                <span>2014/06 – 2022/02</span>
-            </div>
-            <div class="job-title">人資主任 / 專員</div>
-            <ul class="job-desc">
-                <li>管理 1400 人規模之出勤、薪資與考績作業。</li>
-                <li>推動電子簽核流程，提升表單效率 30%。</li>
-                <li>主辦集團運動會、家庭日及年度旅遊規劃。</li>
-            </ul>
-        </div>
-    </section>
-
-    <section>
-        <h2>專業技能</h2>
-        <div class="skills-grid">
-            <div>
-                <span class="skill-cat">人資核心</span>
-                <span class="badge">招募獵才策略</span>
-                <span class="badge">薪酬績效規劃</span>
-                <span class="badge">IPO 籌備</span>
-                <span class="badge">SOP 流程優化</span>
-            </div>
-            <div>
-                <span class="skill-cat">HR 系統</span>
-                <span class="badge">HCP HRM</span>
-                <span class="badge">BenQ HRM</span>
-                <span class="badge">104 HRM</span>
-                <span class="badge">正航人資</span>
-            </div>
-            <div>
-                <span class="skill-cat">數位工具</span>
-                <span class="badge">AI 工具應用</span>
-                <span class="badge">Excel 函數分析</span>
-                <span class="badge">Visio 流程圖</span>
-                <span class="badge">After Effects</span>
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <h2>學歷與證照</h2>
-        <ul class="job-desc">
-            <li><strong>國立中山大學</strong> - 中國與亞太區域研究所碩士 (2009 – 2011)</li>
-            <li><strong>2025 年證照：</strong> 溫室氣體盤查 (ISO 14064-1)、碳足跡盤查 (ISO 14067)、CEO 碳資產分析師</li>
-            <li><strong>專業證照：</strong> ATS 人力資源管理師 Level 4、TOEIC 625 分</li>
-        </ul>
-    </section>
-</div>
-
+    <script>
+        // 捲動顯示動畫
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // 初始化檢查一次
+        reveal();
+    </script>
 </body>
 </html>
