@@ -1,420 +1,177 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OOO | OOOOOOOOO專家 - 一頁式履歷</title>
-    <!-- 載入 Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 載入 Noto Sans TC 字體 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <!-- 載入 Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
+    <title>王基霖 Chi Lin Wang - 互動式履歷</title>
     <style>
-        /* 核心品牌色：深翡翠綠/專業深綠色 */
         :root {
-            --primary-color: #047857; /* emerald-700 */
-            --accent-color: #34D399;  /* emerald-400 */
-        }
-        
-        /* 啟用平滑滾動 */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* 背景動畫漸層 */
-        @keyframes gradient-shift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
         }
         body {
-            font-family: 'Noto Sans TC', sans-serif;
-            color: #1F2937;
-            /* 淺色柔和漸變背景 */
-            background: linear-gradient(-45deg, #F0FDF4, #ECFDF5, #D1FAE5); 
-            background-size: 400% 400%;
-            animation: gradient-shift 15s ease infinite;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
         }
-
-        /* 導航列活躍狀態 */
-        .nav-link.active {
-            font-weight: 900;
-            color: var(--primary-color);
-            border-bottom: 3px solid var(--primary-color);
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
         }
-        .nav-link {
-            transition: all 0.2s ease-in-out;
+        header {
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
         }
-
-        /* 互動卡片 3D 懸停效果 */
-        .interactive-card {
-            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        .interactive-card:hover {
-            transform: translateY(-10px) scale(1.005);
-            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.3);
-        }
-
-        /* 進度條動畫 */
-        .skill-bar-fill {
-            width: 0;
-            transition: width 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
-        /* 滾動動畫基底樣式 */
-        .scroll-animate {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 1s ease-out, transform 1s ease-out;
-        }
-        .scroll-animate.animate-active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        h1 { margin: 0; color: var(--primary-color); font-size: 2.5em; }
+        .subtitle { color: var(--accent-color); font-weight: bold; font-size: 1.2em; margin-top: 5px; }
+        .contact-info { margin-top: 15px; font-size: 0.9em; display: flex; flex-wrap: wrap; gap: 15px; }
         
+        section { margin-bottom: 35px; }
+        h2 { border-left: 5px solid var(--accent-color); padding-left: 15px; color: var(--primary-color); margin-bottom: 20px; }
+        
+        .summary { background: #eef7fd; padding: 20px; border-radius: 5px; font-style: italic; }
+        
+        .job-item { margin-bottom: 25px; }
+        .job-header { display: flex; justify-content: space-between; font-weight: bold; color: #444; }
+        .job-title { color: var(--accent-color); margin-bottom: 8px; }
+        .job-desc { margin: 0; padding-left: 20px; }
+        .job-desc li { margin-bottom: 5px; }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .skill-cat { font-weight: bold; color: var(--primary-color); margin-bottom: 5px; display: block; }
+        
+        .badge { background: #34495e; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.85em; display: inline-block; margin: 2px; }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px; margin: 10px; }
+            .job-header { flex-direction: column; }
+        }
     </style>
 </head>
-<body class="antialiased">
-    
-    <!-- 固定導航列 -->
-    <nav id="navbar" class="sticky top-0 bg-white/95 backdrop-blur-sm shadow-xl z-10">
-        <div class="container mx-auto max-w-6xl p-4 flex justify-between items-center">
-            <h1 class="text-2xl font-black text-gray-800 tracking-wider">OOO | 履歷</h1>
-            <div class="space-x-4 flex text-sm md:text-lg font-medium">
-                <a href="#about" class="nav-link p-2 text-gray-600 hover:text-[--primary-color]">關於我</a>
-                <a href="#kpi" class="nav-link p-2 text-gray-600 hover:text-[--primary-color]">關鍵成就</a>
-                <a href="#career" class="nav-link p-2 text-gray-600 hover:text-[--primary-color]">職涯歷程</a>
-                <a href="#skills" class="nav-link p-2 text-gray-600 hover:text-[--primary-color]">核心技能</a>
+<body>
+
+<div class="container">
+    <header>
+        <h1>王基霖 <small style="font-size: 0.5em; color: #777;">Chi Lin Wang</small></h1>
+        <div class="subtitle">人力資源主管 / 流程規劃 / HRIS 專家</div>
+        <div class="contact-info">
+            <span>📍 台北市士林區</span>
+            <span>📞 0937-434-750</span>
+            <span>✉️ wang73625@gmail.com</span>
+        </div>
+    </header>
+
+    <section>
+        <h2>核心引言</h2>
+        <p class="summary">“沒有解決不了的問題，按部就班逐步拆解，事情總會往好的方向發展。”</p>
+    </section>
+
+    <section>
+        <h2>專業總覽</h2>
+        <p>具備超過 13 年人力資源完整實務經驗，熟悉 100 人至上千人規模企業之人才策略。擅長從 0 到 1 制度建置、組織發展及跨部門協作。曾成功推動組織擴編 11%，並將招募週期由 180 天縮短至 120 天內，具備豐富的 HRIS 導入與 IPO 籌備經驗。</p>
+    </section>
+
+    <section>
+        <h2>工作經歷</h2>
+        
+        <div class="job-item">
+            <div class="job-header">
+                <span>沛爾生技醫藥股份有限公司</span>
+                <span>2025/05 – 2026/03</span>
+            </div>
+            <div class="job-title">人資專案經理</div>
+            <ul class="job-desc">
+                <li>主導 IPO 人資端規劃與執行，產出認股權辦法與試算規則。</li>
+                <li>優化招募制度，將招募週期縮短至 120 天內，報到率維持 65% 以上。</li>
+                <li>負責人才梯隊盤點及 HRIS 系統導入規劃。</li>
+            </ul>
+        </div>
+
+        <div class="job-item">
+            <div class="job-header">
+                <span>益富實業股份有限公司</span>
+                <span>2023/10 – 2024/10</span>
+            </div>
+            <div class="job-title">人資副理</div>
+            <ul class="job-desc">
+                <li>半年內建立高效招募漏斗，面談 250+ 人選，成功延攬 45 位關鍵人才。</li>
+                <li>主導「北高異地培育計畫」，解決製程人才缺口。</li>
+                <li>負責資通 HCP HRM 系統導入與流程優化。</li>
+            </ul>
+        </div>
+
+        <div class="job-item">
+            <div class="job-header">
+                <span>霖琦小食堂</span>
+                <span>2022/02 – 2023/08</span>
+            </div>
+            <div class="job-title">負責人 (創業經驗)</div>
+            <ul class="job-desc">
+                <li>從 0 到 1 建立店鋪生產、服務及行政管理 SOP。</li>
+                <li>獨立負擔損益表分析、營銷策略規劃及人員招募培訓。</li>
+            </ul>
+        </div>
+
+        <div class="job-item">
+            <div class="job-header">
+                <span>永豐餘集團 (華紙、工紙)</span>
+                <span>2014/06 – 2022/02</span>
+            </div>
+            <div class="job-title">人資主任 / 專員</div>
+            <ul class="job-desc">
+                <li>管理 1400 人規模之出勤、薪資與考績作業。</li>
+                <li>推動電子簽核流程，提升表單效率 30%。</li>
+                <li>主辦集團運動會、家庭日及年度旅遊規劃。</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>專業技能</h2>
+        <div class="skills-grid">
+            <div>
+                <span class="skill-cat">人資核心</span>
+                <span class="badge">招募獵才策略</span>
+                <span class="badge">薪酬績效規劃</span>
+                <span class="badge">IPO 籌備</span>
+                <span class="badge">SOP 流程優化</span>
+            </div>
+            <div>
+                <span class="skill-cat">HR 系統</span>
+                <span class="badge">HCP HRM</span>
+                <span class="badge">BenQ HRM</span>
+                <span class="badge">104 HRM</span>
+                <span class="badge">正航人資</span>
+            </div>
+            <div>
+                <span class="skill-cat">數位工具</span>
+                <span class="badge">AI 工具應用</span>
+                <span class="badge">Excel 函數分析</span>
+                <span class="badge">Visio 流程圖</span>
+                <span class="badge">After Effects</span>
             </div>
         </div>
-    </nav>
-    
-    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+    </section>
 
-        <!-- SECTION 1: 關於我 / 封面區 (About Me) -->
-        <section id="about" class="pt-16 pb-20 scroll-animate">
-            <header class="bg-white p-8 md:p-16 rounded-xl shadow-2xl interactive-card">
-                <div class="flex flex-col md:flex-row items-center justify-between">
-                    <div class="text-center md:text-left md:w-2/3">
-                        <p class="text-xl text-gray-500 mb-1">您正在尋找</p>
-                        <h2 class="text-5xl md:text-6xl font-extrabold text-[#1F2937] tracking-tighter leading-tight">OOO</h2>
-                        <p class="text-2xl md:text-3xl text-[--primary-color] mt-3 font-bold">數據驅動型交通運輸與營運分析專家</p>
-                        <p class="mt-6 max-w-xl text-gray-700 leading-relaxed text-lg">
-                            擁有超過十年的交通運輸與營運企劃經驗。擅長運用 **R 語言與數據分析**，將營運挑戰轉化為可量化的優化專案。我成功領導 OOOOOOOO 與淨零調度專案，並在政府大型標案中提供關鍵的數據決策支持。
-                        </p>
-                    </div>
-                    <div class="md:w-1/3 mt-8 md:mt-0 md:pl-10">
-                        <div class="text-gray-700 text-base space-y-3 bg-gray-50 p-6 rounded-lg shadow-xl interactive-card border-l-4 border-[--accent-color]"> 
-                            <p class="font-bold text-gray-800 border-b pb-2 text-xl">聯繫資訊</p>
-                            <p>📞 <span class="font-semibold">+886 123 456789</span></p>
-                            <p>📧 <span class="font-semibold">jfirojefo@gmail.com</span></p>
-                            <p>🏠 <span class="font-semibold">000 OOOOOOOO 000 OOO</span></p>
-                        </div>
-                    </div>
-                </div>
-            </header>
-        </section>
+    <section>
+        <h2>學歷與證照</h2>
+        <ul class="job-desc">
+            <li><strong>國立中山大學</strong> - 中國與亞太區域研究所碩士 (2009 – 2011)</li>
+            <li><strong>2025 年證照：</strong> 溫室氣體盤查 (ISO 14064-1)、碳足跡盤查 (ISO 14067)、CEO 碳資產分析師</li>
+            <li><strong>專業證照：</strong> ATS 人力資源管理師 Level 4、TOEIC 625 分</li>
+        </ul>
+    </section>
+</div>
 
-        <!-- SECTION 2: 關鍵成就 (KPI Achievements) -->
-        <section id="kpi" class="py-16 md:py-20 scroll-animate">
-            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800 border-b-2 pb-2">量化成果 | 關鍵績效指標 (KPI)</h2>
-
-            <!-- 關鍵 KPI 數據展示 - 數字視覺化 -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- KPI 1: 使用人數成長 -->
-                <div class="interactive-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-green-600 text-center">
-                    <i data-lucide="trending-up" class="w-10 h-10 mx-auto mb-3 text-green-600"></i>
-                    <!-- 數字顏色已使用 Tailwind 類別 text-green-600 指定 -->
-                    <div class="text-5xl font-black text-green-600 mb-2">33%</div>
-                    <p class="text-xl font-bold text-gray-800">OOOOO 使用人數成長</p>
-                    <p class="text-gray-500 text-sm mt-1">透過運務規劃模型，直接貢獻營收增長。</p>
-                </div>
-                
-                <!-- KPI 2: 顧客滿意度 -->
-                <div class="interactive-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-blue-600 text-center">
-                    <i data-lucide="award" class="w-10 h-10 mx-auto mb-3 text-blue-600"></i>
-                    <!-- 數字顏色已使用 Tailwind 類別 text-blue-600 指定 -->
-                    <div class="text-5xl font-black text-blue-600 mb-2">95%+</div>
-                    <p class="text-xl font-bold text-gray-800">顧客滿意度維護</p>
-                    <p class="text-gray-500 text-sm mt-1">建立選點指標模型，確保服務品質高效穩定。</p>
-                </div>
-
-                <!-- KPI 3: 流程效率提升 -->
-                <div class="interactive-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-orange-600 text-center">
-                    <i data-lucide="gauge" class="w-10 h-10 mx-auto mb-3 text-orange-600"></i>
-                    <!-- 數字顏色已使用 Tailwind 類別 text-orange-600 指定 -->
-                    <div class="text-5xl font-black text-orange-600 mb-2">15%</div>
-                    <p class="text-xl font-bold text-gray-800">人均工時縮減</p>
-                    <p class="text-gray-500 text-sm mt-1">主導自動化調度系統導入的具體成效。</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 3: 職涯歷程 (Career History) -->
-        <section id="career" class="py-16 md:py-20 scroll-animate">
-            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800 border-b-2 pb-2">卓越職涯歷程與專案</h2>
-            
-            <div class="space-y-10">
-                
-                <!-- Job 1: 輿OO通 (Current) -->
-                <div class="interactive-card bg-white p-8 rounded-xl shadow-2xl border-l-8 border-[--primary-color]">
-                    <div class="flex flex-col md:flex-row justify-between items-start mb-4">
-                        <h3 class="text-3xl font-black text-gray-800">輿OO通</h3>
-                        <p class="text-xl text-[--primary-color] font-semibold mt-1 md:mt-0">規劃專員 | 2015 年 7 月 - 至今</p>
-                    </div>
-                    
-                    <div class="space-y-5">
-                        <div class="bg-amber-50 p-4 rounded-lg border-l-4 border-amber-600">
-                            <h4 class="font-extrabold text-xl text-amber-800">大型政府交通專案與分析</h4>
-                            <ul class="list-disc list-inside mt-3 text-gray-700 space-y-2">
-                                <li>**數據分析：** 負責多項大型政府採購標案的車流量調查、旅行時間優化分析與旅次 O-D 分析。</li>
-                                <li>**決策支持：** 為交通號誌優化、交通衝擊評估提供關鍵數據支持，共參與 4-7 件大型標案。</li>
-                            </ul>
-                        </div>
-                        <div class="bg-indigo-50 p-4 rounded-lg border-l-4 border-indigo-600">
-                            <h4 class="font-extrabold text-xl text-indigo-800">主要參與專案 (深度與廣度)</h4>
-                            <ul class="list-disc list-inside mt-3 text-gray-700 space-y-2">
-                                <li>**智慧運輸：** 台南市公車優先號誌（綠、紅、藍幹線）的時制優化與實施。</li>
-                                <li>**系統維運：** 嘉義縣幹道時制重整及設備維運計畫，確保交通系統高效運作。</li>
-                                <li>**服務評鑑：** 基隆市市區汽車客運業營運及服務評鑑，提升公共運輸服務品質。</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Job 2: OOOOOOOO -->
-                <div class="interactive-card bg-white p-8 rounded-xl shadow-2xl border-l-8 border-yellow-500">
-                    <div class="flex flex-col md:flex-row justify-between items-start mb-4">
-                        <h3 class="text-3xl font-black text-gray-800">OOOO (OOOOO)</h3>
-                        <p class="text-xl text-yellow-600 font-semibold mt-1 md:mt-0">營運企劃高級專員 | 2013 年 4 月 - 2015 年 7 月</p>
-                    </div>
-                    
-                    <div class="space-y-5">
-                        <div class="bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-600">
-                            <h4 class="font-extrabold text-xl text-emerald-800">數據驅動營運優化</h4>
-                            <ul class="list-disc list-inside mt-3 text-gray-700 space-y-2">
-                                <li>**運務規劃：** 建立區域起訖關係與時段車輛配置模型，使 OOOOOO 使用人數較同期<b class="text-red-600">成長 33%</b>。</li>
-                                <li>**顧客滿意度：** 建立選點指標模型，成功使顧客滿意度維持 <b class="text-red-600">95% 以上</b>。</li>
-                                <li>**效率提升：** 主導自動化與調度系統導入，將人均工時顯著縮減 <b class="text-red-600">15%</b>。</li>
-                            </ul>
-                        </div>
-                        <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600">
-                            <h4 class="font-extrabold text-xl text-blue-800">核心專案領導</h4>
-                            <ul class="list-disc list-inside mt-3 text-gray-700 space-y-2">
-                                <li>**OOOOO 2.0 專案：** 擔任專案負責人，負責新一代系統的營運流程設計與需求確認。</li>
-                                <li>**淨零調度專案：** 擔任專案負責人，優化調度策略，符合環保與效率的雙重目標。</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 4: 核心技能 (Core Skills) -->
-        <section id="skills" class="py-16 md:py-20 scroll-animate">
-            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800 border-b-2 pb-2">核心專業技能樹</h2>
-
-            <div class="space-y-12">
-                <!-- 數據分析與程式語言 -->
-                <div class="bg-white p-8 rounded-xl shadow-2xl interactive-card">
-                    <h3 class="text-3xl font-bold text-gray-800 border-b-2 border-indigo-300 pb-3 mb-8 flex items-center">
-                        <i data-lucide="database" class="w-7 h-7 mr-3 text-indigo-600"></i> 數據分析與模型建構
-                    </h3>
-                    <div id="data-skills" class="space-y-8 md:grid md:grid-cols-2 md:gap-x-12">
-                        <!-- R 語言 -->
-                        <div class="skill-item">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="font-bold text-lg text-gray-700 flex items-center"><i data-lucide="code" class="w-5 h-5 mr-2 text-indigo-500"></i> R 語言 (統計分析/模型建構)</span>
-                                <span class="text-base font-extrabold text-indigo-600">85%</span>
-                            </div>
-                            <div class="bg-gray-200 rounded-full h-4 overflow-hidden">
-                                <div class="skill-bar-fill bg-indigo-500 h-4 rounded-full" data-level="85%"></div>
-                            </div>
-                        </div>
-                        <!-- Google Studio (Looker Studio) -->
-                        <div class="skill-item">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="font-bold text-lg text-gray-700 flex items-center"><i data-lucide="monitor" class="w-5 h-5 mr-2 text-indigo-500"></i> Google Studio (專業儀表板製作)</span>
-                                <span class="text-base font-extrabold text-indigo-600">80%</span>
-                            </div>
-                            <div class="bg-gray-200 rounded-full h-4 overflow-hidden">
-                                <div class="skill-bar-fill bg-indigo-500 h-4 rounded-full" data-level="80%"></div>
-                            </div>
-                        </div>
-                        <!-- 交通專業分析 -->
-                        <div class="skill-item">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="font-bold text-lg text-gray-700 flex items-center"><i data-lucide="traffic-cone" class="w-5 h-5 mr-2 text-indigo-500"></i> 交通/營運數據模型 (O-D/時制)</span>
-                                <span class="text-base font-extrabold text-indigo-600">90%</span>
-                            </div>
-                            <div class="bg-gray-200 rounded-full h-4 overflow-hidden">
-                                <div class="skill-bar-fill bg-indigo-500 h-4 rounded-full" data-level="90%"></div>
-                            </div>
-                        </div>
-                        <!-- 專案管理與協調 -->
-                        <div class="skill-item">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="font-bold text-lg text-gray-700 flex items-center"><i data-lucide="projector" class="w-5 h-5 mr-2 text-indigo-500"></i> 專案管理與跨部門協調</span>
-                                <span class="text-base font-extrabold text-indigo-600">95%</span>
-                            </div>
-                            <div class="bg-gray-200 rounded-full h-4 overflow-hidden">
-                                <div class="skill-bar-fill bg-indigo-500 h-4 rounded-full" data-level="95%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 辦公室應用技能 (高熟練度) -->
-                <div class="bg-white p-8 rounded-xl shadow-2xl interactive-card">
-                    <h3 class="text-3xl font-bold text-gray-800 border-b-2 border-green-300 pb-3 mb-8 flex items-center">
-                        <i data-lucide="file-text" class="w-7 h-7 mr-3 text-green-600"></i> 專案文件與辦公室效率
-                    </h3>
-                    <div id="office-skills" class="space-y-8 md:grid md:grid-cols-3 md:gap-x-12">
-                        <!-- Microsoft Excel -->
-                        <div class="skill-item">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="font-bold text-lg text-gray-700">Excel (高級數據處理)</span>
-                                <span class="text-base font-extrabold text-green-600">95%</span>
-                            </div>
-                            <div class="bg-gray-200 rounded-full h-4 overflow-hidden">
-                                <div class="skill-bar-fill bg-green-500 h-4 rounded-full" data-level="95%"></div>
-                            </div>
-                        </div>
-                        <!-- Microsoft PowerPoint -->
-                        <div class="skill-item">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="font-bold text-lg text-gray-700">PowerPoint (專業簡報)</span>
-                                <span class="text-base font-extrabold text-green-600">90%</span>
-                            </div>
-                            <div class="bg-gray-200 rounded-full h-4 overflow-hidden">
-                                <div class="skill-bar-fill bg-green-500 h-4 rounded-full" data-level="90%"></div>
-                            </div>
-                        </div>
-                        <!-- Microsoft Word -->
-                        <div class="skill-item">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="font-bold text-lg text-gray-700">Word (技術文件撰寫)</span>
-                                <span class="text-base font-extrabold text-green-600">88%</span>
-                            </div>
-                            <div class="bg-gray-200 rounded-full h-4 overflow-hidden">
-                                <div class="skill-bar-fill bg-green-500 h-4 rounded-full" data-level="88%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- 教育背景與頁腳 -->
-        <footer class="text-center pt-10 border-t-2 border-gray-300 mt-16 pb-10 scroll-animate">
-            <h3 class="text-2xl font-bold text-gray-700 mb-4">學術背景</h3>
-            <div class="flex flex-col md:flex-row justify-center items-center md:space-x-12 space-y-4 md:space-y-0 text-gray-600">
-                <div class="text-center p-4 bg-white rounded-lg shadow-md interactive-card w-full md:w-auto border-l-2 border-gray-200">
-                    <p class="font-semibold text-lg text-[--primary-color]">OO大學 | 運輸管理學系</p>
-                    <p class="text-sm text-gray-500">2012 年畢業</p>
-                </div>
-                <div class="text-center p-4 bg-white rounded-lg shadow-md interactive-card w-full md:w-auto border-l-2 border-gray-200">
-                    <p class="font-semibold text-lg text-[--primary-color]">OO大學 | 數學系</p>
-                    <p class="text-sm text-gray-500">2009 年畢業</p>
-                </div>
-            </div>
-            <p class="mt-8 text-xs text-gray-400">本互動式履歷由 Gemini 協助製作。</p>
-        </footer>
-
-    </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // 載入 Lucide Icons
-            lucide.createIcons();
-
-            const sections = document.querySelectorAll('.scroll-animate');
-            const navLinks = document.querySelectorAll('.nav-link');
-            const skillBars = document.querySelectorAll('.skill-bar-fill');
-            const navbar = document.getElementById('navbar');
-
-            // --- 滾動監聽器和動畫邏輯 ---
-
-            // 1. 設置 Intersection Observer 檢查元素是否進入視圖
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('animate-active');
-                        // 如果是技能條 section，觸發技能條動畫
-                        if (entry.target.id === 'skills') {
-                            setTimeout(triggerSkillBars, 300);
-                        }
-                    } else {
-                        // 可以選擇在滾出視圖時移除動畫，讓它下次再滾入時重新播放
-                        // entry.target.classList.remove('animate-active');
-                    }
-                    
-                    // 2. 更新導航列活躍狀態
-                    updateNavLinkStatus();
-                });
-            }, { 
-                rootMargin: '0px',
-                threshold: 0.1 // 當元素 10% 進入視圖時觸發
-            });
-
-            sections.forEach(section => {
-                observer.observe(section);
-            });
-            
-            // 3. 初始載入時，頂部元素立即激活
-            sections[0].classList.add('animate-active');
-            
-            // FIX: 確保初始載入時，第一個導航連結處於活躍狀態，讓用戶知道導航是互動的
-            if (navLinks.length > 0) {
-                navLinks[0].classList.add('active');
-            }
-
-
-            // --- 技能條動畫啟動函數 ---
-            let skillsTriggered = false;
-            function triggerSkillBars() {
-                if (!skillsTriggered) {
-                    skillsTriggered = true;
-                    skillBars.forEach(bar => {
-                        const level = bar.dataset.level;
-                        bar.style.width = level;
-                    });
-                }
-            }
-
-
-            // --- 導航列狀態更新函數 ---
-            function updateNavLinkStatus() {
-                let currentSectionId = '';
-                // 找到最靠近頂部且已進入視圖的 section
-                sections.forEach(section => {
-                    const rect = section.getBoundingClientRect();
-                    // 判斷 section 頂部是否在視窗頂部上方或附近 (<= 150px 偏移)
-                    if (rect.top <= navbar.offsetHeight + 150) { 
-                        currentSectionId = section.id;
-                    }
-                });
-
-                // 更新 active 類別
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${currentSectionId}`) {
-                        link.classList.add('active');
-                    }
-                });
-            }
-
-            // 確保滾動時也能更新狀態
-            window.addEventListener('scroll', updateNavLinkStatus);
-            // 初始執行一次 (在 FIX 之後執行，以確保滾動時的狀態覆蓋初始化狀態)
-            updateNavLinkStatus();
-        });
-    </script>
 </body>
 </html>
-
-
