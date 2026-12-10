@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>王基霖 面試簡歷｜人才管理部</title>
+<meta name="claude:search" content="互動式中文面試簡歷，對準餐飲集團人才管理部主管職缺。頁首有逐日長出的排班長條圖與跳動數字，可點開五張職缺對照卡、切換四類缺工對策分頁，並看前90天計畫時間軸。白底深咖啡字、蛋黃色重點，手機可看也可列印。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/*
+VOICE: 穩重、具體，像一份準備好的提案；動畫只用來引導閱讀，不炫技
+IDEA: 一張門市週排班表——人力要剛好蓋住尖峰需求，這就是這個職位的工作
+PICTURE: 頁首右側的週排班長條圖，七天的人力逐日長出、蓋過虛線需求線
+COLOUR and TYPE: 白底、深咖啡墨、蛋黃色一處重點；Noto Sans TC
+LAYOUT: 頁首（姓名＋排班圖＋跳動數字）→ 五張可展開對照卡 → 缺工對策分頁 → 90 天時間軸 → 經歷
+*/
+:root{color-scheme:light;--bg:#f5f6fa;--ink:#2d3436;--title:#2c3e50;--sub:#636e72;--line:#e3e8ec;--accent:#2980b9;--accent-hi:#5dade2;--band:#2c3e50;--bandink:#ffffff;--bandsub:#bdc3c7;--soft:#e8f4f8;--card:#fff}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Noto Sans TC',"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.apply{font-size:14px;color:#bdc3c7;margin:0 0 10px}.apply b{color:var(--accent-hi)}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0;font-weight:900;text-wrap:balance}
+h1 small{display:block;font-size:17px;font-weight:500;margin-top:10px;color:#bdc3c7;line-height:1.5}
+.sum{max-width:62ch;margin:16px 0 0;color:#ecf0f1}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{font-size:13px;color:#bdc3c7;margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.kpi{border-top:3px solid var(--accent-hi);padding-top:10px}
+.kpi b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:#bdc3c7}
+h2{font-size:clamp(23px,2.8vw,30px);line-height:1.2;margin:0 0 6px;font-weight:700;color:var(--title);text-wrap:balance}
+.lead{color:var(--sub);margin:0 0 20px;max-width:70ch}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.cards{display:grid;gap:12px}
+details.m{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+details.m summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 18px;min-height:44px}
+details.m summary::-webkit-details-marker{display:none}
+details.m summary:focus-visible,.tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ic{width:2.2em;height:2.2em;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--accent)}
+.st b{display:block;font-size:17px}.st span{font-size:14px;color:var(--sub)}
+.chev{width:22px;height:22px;transition:transform .3s}
+details[open] .chev{transform:rotate(180deg)}
+.mb{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;padding:0 18px 18px 18px;animation:drop .35s ease}
+.mb h4{margin:0 0 6px;font-size:13px;color:var(--sub);font-weight:500}
+.mb ul{margin:0;padding-left:1.1em;font-size:15px}.mb li{margin:3px 0}
+.mb .do{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15px}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.num{font-weight:700;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--card)}
+.panel .why{margin:0 0 12px;color:var(--sub)}
+.sol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.sol div{border-left:3px solid var(--accent);padding:4px 0 4px 12px;animation:drop .4s ease both}
+.sol b{display:block}.sol p{margin:2px 0 0;font-size:15px}
+.src{font-size:13px;color:var(--sub);margin:14px 0 0}.src a{color:inherit}
+.tline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:26px}
+.tline::before{content:"";position:absolute;top:8px;left:0;height:4px;width:100%;background:var(--line);border-radius:2px}
+.tline::after{content:"";position:absolute;top:8px;left:0;height:4px;width:0;background:var(--accent);border-radius:2px;transition:width 1.6s ease}
+.tline.in::after{width:100%}
+.step{position:relative}
+.step::before{content:"";box-sizing:border-box;z-index:1;position:absolute;top:-24px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--accent)}
+.step h3{margin:0 0 6px;font-size:17px}.step h3 em{font-style:normal;color:var(--sub);font-size:14px;display:block;font-weight:500}
+.step ul{margin:0;padding-left:1.1em;font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tl time{color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl b{display:block}
+.tag{font-size:12px;font-weight:700;background:var(--accent);color:#fff;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.side h3{font-size:17px;margin:0 0 6px}.side p,.side ul{margin:0 0 18px;font-size:15px}.side ul{padding-left:1.1em}
+footer{font-size:13px;color:var(--sub)}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:240px}}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.mb{grid-template-columns:minmax(0,1fr)}.tline{grid-template-columns:minmax(0,1fr);padding:0 0 0 30px}.tline::before,.tline::after{top:0;left:6px;width:4px;height:100%}.tline::after{height:0;transition:height 1.6s ease}.tline.in::after{width:4px;height:100%}.step::before{top:2px;left:-30px}}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media print{@page{size:A4;margin:12mm}:root{color-scheme:light}body{font-size:12.5px}header.band{background:#fff;color:#2c3e50;border-bottom:3px solid #2c3e50}.apply,h1 small,.sum,.kpi span,.figcap{color:#455a64}.band{padding:10px 0}.reveal{opacity:1;transform:none}.tabs{display:none}.tline::after{width:100%}details.m,.step,.tl li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<script src="../versions.js"></script>
+
+<header class="band"><div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="apply">應徵職位：<b>貳樓餐飲集團 人才管理部</b></p>
+      <h1>王基霖 Lucas Wang
+        <small>人力資源經理｜13 年以上人資經驗＋1 年 7 個月自營餐館經營</small></h1>
+      <p class="sum">做過半導體、百貨、零售、製造、生技的人資，也自己開過餐館、排過前後場的班。我的專長是把「招募、排班、出勤、薪資」串成一條能檢核的流程，讓店經理把時間花在營運，而不是花在補人。</p>
+    </div>
+    <div>
+      <div class="fig" id="figwrap"><svg id="shift" role="img" aria-label="示意圖：一週排班人力逐日長出，蓋過尖峰需求虛線"></svg></div>
+      <p class="figcap">示意圖：人力剛好蓋住尖峰需求，就是這個職位要做到的事</p>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b data-to="250" data-suf="+">250+</b><span>半年內面談人數，報到 45 位</span></div>
+    <div class="kpi"><b data-to="30" data-suf=" 個">30 個</b><span>半年內關閉的核心職缺</span></div>
+    <div class="kpi"><b data-to="3" data-suf=" 次">3 次</b><span>從零建立人資部門、制度或店鋪 SOP</span></div>
+    <div class="kpi"><b data-to="100" data-suf="%">100%</b><span>薪資、勞健保、稅務準時正確</span></div>
+  </div>
+</div></header>
+
+<section class="band reveal"><div class="wrap">
+  <h2>職缺對照</h2>
+  <p class="lead">點開每一張卡，可以看到過去的成果，以及到職後會先做的事。</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band reveal" style="padding-top:0"><div class="wrap">
+  <h2>缺工對策</h2>
+  <p class="lead">缺工不能只靠多開職缺。要同時擴大人才來源、降低尖峰的人力需求、留住已經在的人，而且守住工時合規。</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+  <p class="src">政策資料來源：<a href="https://www.peoplenews.tw/articles/economic-news/60995">民報 2026/10/13</a>、<a href="https://www.peoplenews.tw/articles/economic-news/59013">民報 2026/10/5</a>、<a href="https://www.twreporter.org/a/labor-shortage-accommodation-food-service-industries-elderly-employment">報導者 2023/4</a>、<a href="https://www.21manpower.com.tw/migrant-workers/40539/">21世紀人力 2026/8</a>。補助金額以勞動部最新公告為準。</p>
+</div></section>
+
+<section class="band reveal" style="padding-top:0"><div class="wrap">
+  <h2>90 天計畫</h2>
+  <p class="lead">先看清楚數據，再小範圍試做，最後才推到全部門店。</p>
+  <div class="tline" id="tline"></div>
+</div></section>
+
+<section class="band reveal" style="padding-top:0"><div class="wrap two">
+  <div><h2>工作經歷</h2><ul class="tl" id="tl"></ul></div>
+  <aside class="side">
+    <h2>學歷與證照</h2>
+    <h3>學歷</h3>
+    <p>國立中山大學 中國與亞太區域研究所 碩士<br>大葉大學 人力資源暨公共關係學系 學士</p>
+    <h3>證照與進修</h3>
+    <ul><li>ATS 人力資源管理師 Level 4（2024）</li><li>TOEIC 625</li><li>勞資關係與勞資爭議處理實務班（中正大學）</li><li>企業勞動法令實務應用班（中華人力資本發展協會）</li></ul>
+    <h3>系統與工具</h3>
+    <p>資通 HCP、明碁 BenQ HRM、104 HRM、旭聯績效系統、Microsoft Lists＋Power Automate、Excel 進階函數</p>
+  </aside>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">完整經歷請見 <a href="../" style="color:inherit">通用版履歷</a> 或 104 履歷。</div></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cards=[
+ ["招","招募與管道經營","產學合作、外籍人才、穩定引進",
+  ["力晶：DL／IDL 大量招募，經營就服站與校園徵才", "永豐餘集團：產學專班、外籍勞工聘僱、儲備幹部招募", "沛爾：半年面談 <span class=num>250+</span> 人、報到 45 人、關閉 30 個職缺", "沛爾：規劃北高異地培育計畫，補足製程人才缺口"],
+  "依品牌建立招募漏斗與管道成效表（到談率、報到率、90 天留任率），找出最划算的管道；挑一個區域試辦產學合作。"],
+ ["排","門市人力與排班","透過招募、排班、系統掌控人力",
+  ["特力：盤點並精簡全台門店班表，建立排班管理制度", "特力：舉辦一例一休說明會，提供 Excel 檢查工具", "霖琦小食堂：親自安排前後場排班，追蹤每日營業數據", "現職：建立兼職時薪薪資模組"],
+  "依營業額與來客數訂出各店人力標準；建立排班合規檢核（工時、休息、加班上限），在排班階段就擋下違規。"],
+ ["人","人事作業與系統","資料建檔、勞健保團保、到離職、資遣",
+  ["永豐餘：薪資、勞健保、稅務 <span class=num>100%</span> 準時正確", "特力：集團兩套 HRM 系統整合，擔任 HR 端系統負責人", "益富：導入 HRIS，簽核與行政效率提升 <span class=num>30%</span>", "現職：用 Power Automate 自動追蹤到職、試用期與離職"],
+  "整理到職到離職的標準流程與檢核點；建立薪資與出勤異常檢核表，讓錯誤在發薪前被發現。"],
+ ["關","員工關係與申訴","申訴處理、勞資溝通",
+  ["益富：成立福委會與勞資會議，主導全員大會", "中華紙漿：建立職場不法侵害預防計畫", "現職：規劃霸凌防治課程，邀外部律師授課", "沛爾、益富：績效改善計畫與資遣流程，全程合規"],
+  "建立申訴分級與處理時限；為店經理開員工關係基本課程（面談、紀錄、哪些事要立即通報）。"],
+ ["留","員工活動與留才","激勵、發展、新人融入",
+  ["現職：年終改依考績發放，取消「預發扣回」（兼顧激勵與留才）", "現職：完成訓練需求調查，規劃短中長期人才培育計畫", "沛爾：優化新人引導流程，執行離職訪談", "益富：推動「新進人員特別假」，建立晉升調薪制度"],
+  "用離職訪談找出門市離職主因（主管、班表、薪資），先處理前三名；建立新人 30／60／90 天關懷機制。"]
+];
+const chev='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+document.getElementById('cards').innerHTML=cards.map((c,i)=>`<details class="m"${i===0?' open':''}><summary><span class="ic">${c[0]}</span><span class="st"><b>${c[1]}</b><span>${c[2]}</span></span>${chev}</summary><div class="mb"><div><h4>過往實績</h4><ul>${c[3].map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="do"><h4>到職規劃</h4>${c[4]}</div></div></details>`).join('');
+
+const tabs=[
+ ["開源：擴大人才來源","本國年輕人變少，建教生裡僑生比例已經過半，要把過去沒用到的人力找回來。",[
+  ["僑外生與產學合作","和餐旅科系、技職學校建立實習與建教專班。在學僑外生每週工時上限 20 小時（寒暑假除外），排班時要先控管。"],
+  ["中高齡與二度就業","用職務再設計留住人：減輕器具重量、放大點餐螢幕字體、調整休息安排。可申請政府職務再設計補助。"],
+  ["外籍人力政策追蹤","一般餐飲業目前不能申請一般移工。旅宿業 2026 年已開放：本國基層加薪 2,000 元換 1 個名額。若餐飲比照，先備好加薪成本試算。"],
+  ["我的實證","沛爾半年面談 250+ 人；力晶大量招募；中華紙漿產學專班；永豐餘外勞聘僱。"]]],
+ ["節流：降低人力需求","同樣的人數，排得準就不缺人。",[
+  ["依來客數排班","用各店的時段營業額與來客數，訂出尖峰與離峰的人力標準，不再憑感覺排班。"],
+  ["尖峰短班兼職","把尖峰時段切成 3–4 小時短班，吸引學生、主婦與中高齡兼職。"],
+  ["流程與設備減工","評估掃碼點餐、自助結帳和中央廚房前處理，把人力留給需要服務客人的崗位。"],
+  ["我的實證","特力盤點並精簡全台門店班表；自營餐館親自排前後場的班。"]]],
+ ["留才：留住已經在的人","補一個人的成本，遠高於留住一個人。",[
+  ["新人 90 天","新人最容易在前三個月離職。安排帶班夥伴，在第 30、60、90 天各做一次關懷面談。"],
+  ["班表可預期","提前公告班表，減少臨時換班。對兼職與二度就業的人來說，班表穩定比時薪高更重要。"],
+  ["店經理是關鍵","大多數人離開的是主管，不是公司。替店經理開面談、回饋與衝突處理的基本功課程。"],
+  ["我的實證","現職年終改依考績發放、推動職級制度；沛爾優化新人引導與離職訪談；益富新進人員特別假。"]]],
+ ["合規：守住工時底線","缺工時最容易超時加班，一旦被勞檢開罰，雇主品牌受傷，更難招人。",[
+  ["排班前檢核","在排班系統或 Excel 設定警示：每月加班上限、七休一、班與班之間至少休 11 小時。"],
+  ["每月工時月報","追蹤各店加班時數排名，超標的門店優先補人或調整排班。"],
+  ["主管訓練","讓店經理知道哪些排法違法，把合規變成每天的習慣，不是被罰了才補救。"],
+  ["我的實證","特力製作一例一休檢查工具並辦說明會；薪資作業 100% 正確。"]]]
+];
+const tb=document.getElementById('tabs'),pn=document.getElementById('panel');
+tb.innerHTML=tabs.map((t,i)=>`<button role="tab" id="t${i}" aria-selected="${i===0}" data-i="${i}">${t[0].split('：')[0]}</button>`).join('');
+const show=i=>{const t=tabs[i];pn.innerHTML=`<h3 style="margin:0 0 4px;font-size:18px">${t[0]}</h3><p class="why">${t[1]}</p><div class="sol">${t[2].map((s,k)=>`<div style="animation-delay:${k*80}ms"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}</div>`;tb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));};
+tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+tb.addEventListener('keydown',e=>{const cur=+document.activeElement.dataset.i;if(isNaN(cur))return;let n=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:null;if(n===null)return;n=(n+tabs.length)%tabs.length;show(n);document.getElementById('t'+n).focus()});
+show(0);
+
+const plan=[["1–30 天","看清楚現況",["拜訪各品牌與代表門店，聽店經理說缺人的原因","盤點缺工率、離職率、招募管道成效","檢視工時與排班紀錄，找出加班風險最高的門店"]],["31–60 天","小範圍試做",["選 2–3 家門店試行人力標準與排班合規檢核","試辦一個新招募管道（產學或中高齡）","建立申訴與異動的標準流程"]],["61–90 天","推廣與追蹤",["把有效的做法寫成 SOP，推到全部門店","每月提出人力月報：缺工率、留任率、加班時數","提出下一年度人力計畫與預算建議"]]];
+document.getElementById('tline').innerHTML=plan.map(p=>`<div class="step"><h3><em>${p[0]}</em>${p[1]}</h3><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const tl=[["2026/8 – 今","人資經理｜運輸工具設備租賃業（100–500 人）","從零建置人資部門，帶 2 名專員；完成招募任用與薪酬管理辦法，三個月補齊人力缺口 40% 以上"],["2025/5 – 2026/3","人資專案經理｜沛爾生技醫藥","大量招募、校園徵才、HRIS 導入、北高異地培育計畫"],["2023/10 – 2024/10","人資副理｜益富實業","向執行長匯報；建立績效與晉升調薪制度、福委會、勞資會議"],["2022/2 – 2023/8","負責人｜霖琦小食堂（咖哩飯餐館）","前後場排班、人員管理、產品研發、庫存與社群行銷","餐飲實戰"],["2017/10 – 2022/2","人資專員（副主任級）｜永豐餘集團","薪酬、IPO 人資窗口、關廠與新廠組織專案"],["2014/6 – 2017/8","人資主任｜特力集團","門店班表盤點、HRM 系統整合、績效系統導入","門店排班"],["2013/5 – 2014/5","人資專員｜統一百華","訓練地圖、年辦訓 30 場、兼職人員出勤計算"],["2011/7 – 2013/5","人力資源管理師｜力晶半導體","大量招募與人事行政"]];
+document.getElementById('tl').innerHTML=tl.map(t=>`<li><time>${t[0]}</time><div><b>${t[1]}${t[3]?`<span class="tag">${t[3]}</span>`:''}</b>${t[2]}</div></li>`).join('');
+
+const s=document.getElementById('shift');
+const days=['一','二','三','四','五','六','日'],need=[5,5,5,6,8,10,9],staff=[5.4,5.2,5.6,6.4,8.4,10.4,9.4];
+let grown=false;
+const drawShift=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const pl=8,pr=8,pt=24,pb=30,cw=(W-pl-pr)/7,bw=Math.min(cw*.58,44),max=12,y=v=>pt+(H-pt-pb)*(1-v/max);
+ let g='';
+ staff.forEach((v,i)=>{const x=pl+cw*i+(cw-bw)/2,top=y(v),h=H-pb-top;g+=`<rect x="${x}" y="${H-pb}" width="${bw}" height="0" rx="5" fill="#5dade2" data-y="${top}" data-h="${h}" style="transition:y .7s cubic-bezier(.2,.8,.2,1) ${i*110}ms,height .7s cubic-bezier(.2,.8,.2,1) ${i*110}ms"/><text x="${x+bw/2}" y="${H-10}" text-anchor="middle" font-size="13" fill="#bdc3c7">${days[i]}</text>`;});
+ const pts=need.map((v,i)=>`${pl+cw*i+cw/2},${y(v)}`).join(' ');
+ g+=`<polyline points="${pts}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 5"/>`;
+ g+=`<line x1="${pl}" y1="12" x2="${pl+22}" y2="12" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 5"/><text x="${pl+28}" y="16" font-size="12" fill="#ffffff">尖峰需求</text>`;
+ s.innerHTML=g;
+ if(grown||reduce)grow();
+};
+const grow=()=>{grown=true;s.querySelectorAll('rect').forEach(r=>{r.setAttribute('y',r.dataset.y);r.setAttribute('height',r.dataset.h)})};
+const roShift=new ResizeObserver(drawShift);roShift.observe(s);
+setTimeout(()=>requestAnimationFrame(grow),250);
+
+const count=el=>{const to=+el.dataset.to,suf=el.dataset.suf;if(reduce){el.textContent=to+suf;return}const t0=performance.now(),d=1200;const f=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+document.querySelectorAll('[data-to]').forEach(el=>{el.textContent='0'+el.dataset.suf;setTimeout(()=>count(el),300)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.tline').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
