@@ -2,12 +2,14 @@
   版本切換列（所有頁面共用）
   新增一個職缺版本只要兩步：
   1. 複製 second-floor 資料夾，改名（例如 abc-company），修改內容
-  2. 在下面 VERSIONS 加一行：{ path: 'abc-company/', label: '公司 職缺名' }
+  2. 在下面 VERSIONS 加一行：{ path: 'abc-company/', label: '公司 職缺名', hidden: true }
+  hidden: true 表示這個版本不會出現在其他頁面的切換列，只有拿到網址的人進得去。
+  切換列只在有兩個以上可顯示的版本時才出現。
 */
 (function () {
   var VERSIONS = [
     { path: '', label: '通用版' },
-    { path: 'second-floor/', label: '貳樓 人才管理部' }
+    { path: 'second-floor/', label: '貳樓 人才管理部', hidden: true }
   ];
 
   var me = document.currentScript;
@@ -31,8 +33,12 @@
   var bar = document.createElement('nav');
   bar.className = 'ver-bar';
   bar.setAttribute('aria-label', '履歷版本');
+  var shown = VERSIONS.filter(function (v) {
+    return !v.hidden || here === base + v.path;
+  });
+  if (shown.length < 2) return;
   var html = '<span>履歷版本</span>';
-  VERSIONS.forEach(function (v) {
+  shown.forEach(function (v) {
     var url = base + v.path;
     var cur = here === url ? ' aria-current="page"' : '';
     html += '<a href="' + url + '"' + cur + '>' + v.label + '</a>';
