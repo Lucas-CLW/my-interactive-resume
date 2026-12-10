@@ -1,15 +1,14 @@
 /*
   版本切換列（所有頁面共用）
   新增一個職缺版本只要兩步：
-  1. 複製 second-floor 資料夾，改名（例如 abc-company），修改內容
+  1. 建立新資料夾（例如 abc-company），放入 index.html，並在 <body> 後加 <script src="../versions.js"></script>
   2. 在下面 VERSIONS 加一行：{ path: 'abc-company/', label: '公司 職缺名', hidden: true }
   hidden: true 表示這個版本不會出現在其他頁面的切換列，只有拿到網址的人進得去。
   切換列只在有兩個以上可顯示的版本時才出現。
 */
 (function () {
   var VERSIONS = [
-    { path: '', label: '通用版' },
-    { path: 'second-floor/', label: '貳樓 人才管理部', hidden: true }
+    { path: '', label: '通用版' }
   ];
 
   var me = document.currentScript;
